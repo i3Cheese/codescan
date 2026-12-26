@@ -332,7 +332,8 @@ func (r *Builder) buildNamedType(tpe *types.Named, resp *oaispec.Response, seen 
 		return nil
 	}
 
-	switch stpe := o.Type().Underlying().(type) {
+	// Read fields from the instantiation. The declaration's o.Type() still has the type parameters.
+	switch stpe := tpe.Underlying().(type) {
 	case *types.Struct:
 		if decl, found := r.Ctx.DeclForType(o.Type()); found {
 			return r.buildFromStruct(decl, stpe, resp, seen)
